@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAR ROOM — Análisis Macro 8 de Marzo 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;600&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080a0d;
+    --bg2: #0d1117;
+    --bg3: #111820;
+    --amber: #f5a623;
+    --amber-dim: #a06d15;
+    --red: #e84040;
+    --red-dim: #6b1f1f;
+    --green: #2ecc71;
+    --green-dim: #1a5e38;
+    --yellow: #f0c040;
+    --yellow-dim: #6b5420;
+    --white: #e8e8e0;
+    --gray: #4a5568;
+    --gray-light: #718096;
+    --border: rgba(245,166,35,0.15);
+    --border-bright: rgba(245,166,35,0.4);
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Bebas Neue', sans-serif;
+    --body: 'Barlow', sans-serif;
+    --cond: 'Barlow Condensed', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--body);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* SCAN LINE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* NOISE TEXTURE */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.6;
+  }
+
+  /* HEADER / HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 6vw 4rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-bright);
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(245,166,35,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,166,35,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  .hero-glow-red {
+    position: absolute;
+    bottom: -10%;
+    left: -5%;
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(circle, rgba(232,64,64,0.05) 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--amber);
+    border: 1px solid var(--amber-dim);
+    padding: 6px 14px;
+    margin-bottom: 2rem;
+    background: rgba(245,166,35,0.05);
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    color: var(--gray-light);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(5rem, 14vw, 13rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title span {
+    color: var(--amber);
+    -webkit-text-stroke: 0px;
+  }
+
+  .hero-subtitle {
+    font-family: var(--cond);
+    font-size: clamp(1.2rem, 3vw, 2.2rem);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--gray-light);
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--gray-light);
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    margin-top: 1rem;
+  }
+
+  .hero-meta-item strong {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--amber-dim);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* DIAGNOSTIC BANNER */
+  .diagnostic-banner {
+    background: linear-gradient(135deg, rgba(232,64,64,0.12), rgba(245,166,35,0.08));
+    border: 1px solid rgba(232,64,64,0.3);
+    border-left: 4px solid var(--red);
+    padding: 2rem 6vw;
+    margin: 0;
+  }
+
+  .diagnostic-banner h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 0.05em;
+    color: var(--red);
+    margin-bottom: 0.8rem;
+  }
+
+  .diagnostic-banner p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #c0bdb5;
+    max-width: 900px;
+  }
+
+  .diagnostic-banner p strong {
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 5rem 6vw;
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-bright);
+    max-width: 80px;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 2.5rem;
+  }
+
+  /* SIGNAL TABLE */
+  .signal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    overflow: hidden;
+  }
+
+  .signal-table thead tr {
+    background: rgba(245,166,35,0.08);
+    border-bottom: 1px solid var(--border-bright);
+  }
+
+  .signal-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--amber-dim);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .signal-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+  }
+
+  .signal-table tr:hover td {
+    background: rgba(245,166,35,0.04);
+  }
+
+  .ticker {
+    color: var(--amber);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .val { color: var(--white); }
+
+  .chg-pos { color: var(--green); }
+  .chg-neg { color: var(--red); }
+
+  .signal-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-family: var(--cond);
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 2px;
+  }
+
+  .signal-dot.red { background: var(--red-dim); color: var(--red); }
+  .signal-dot.green { background: var(--green-dim); color: var(--green); }
+  .signal-dot.yellow { background: var(--yellow-dim); color: var(--yellow); }
+
+  .interp {
+    color: var(--gray-light);
+    font-size: 0.75rem;
+    font-family: var(--body);
+    font-weight: 300;
+  }
+
+  /* TICKER GRID */
+  .ticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .ticker-card {
+    background: var(--bg2);
+    padding: 1.4rem 1.6rem;
+    transition: background 0.2s;
+  }
+
+  .ticker-card:hover { background: var(--bg3); }
+
+  .tc-name {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--amber-dim);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .tc-value {
+    font-family: var(--mono);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  .tc-change {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 400;
+  }
+
+  .tc-change.pos { color: var(--green); }
+  .tc-change.neg { color: var(--red); }
+  .tc-change.neu { color: var(--gray-light); }
+
+  .tc-desc {
+    font-size: 0.72rem;
+    color: var(--gray);
+    margin-top: 6px;
+    line-height: 1.4;
+    font-family: var(--body);
+  }
+
+  /* SEMAFORO CARDS */
+  .semaforo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 2rem;
+  }
+
+  .sem-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .sem-card:hover { background: var(--bg3); }
+  .sem-card.sem-green { border-left: 3px solid var(--green); }
+  .sem-card.sem-yellow { border-left: 3px solid var(--yellow); }
+  .sem-card.sem-red { border-left: 3px solid var(--red); }
+
+  .sem-icon {
+    font-size: 1.5rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .sem-name {
+    font-family: var(--cond);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .sem-reason {
+    font-size: 0.8rem;
+    color: var(--gray-light);
+    line-height: 1.5;
+    font-family: var(--body);
+    font-weight: 300;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    margin-top: 2rem;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--amber-dim), transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.6rem;
+    padding-left: 1.5rem;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    background: var(--amber-dim);
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+  }
+
+  .tl-time {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--amber-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .tl-text {
+    font-size: 0.88rem;
+    color: #b0aea6;
+    line-height: 1.5;
+  }
+
+  .tl-text strong { color: var(--white); font-weight: 600; }
+
+  /* TRADE PLAN */
+  .plan-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .plan-grid { grid-template-columns: 1fr; }
+    .hero-meta { gap: 1.5rem; }
+    .signal-table { font-size: 0.72rem; }
+    .signal-table th, .signal-table td { padding: 10px 10px; }
+  }
+
+  .plan-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .plan-box.buy { border-top: 3px solid var(--green); }
+  .plan-box.sell { border-top: 3px solid var(--red); }
+
+  .plan-box h3 {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2rem;
+  }
+
+  .plan-box.buy h3 { color: var(--green); }
+  .plan-box.sell h3 { color: var(--red); }
+
+  .plan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .plan-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .plan-bullet {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    letter-spacing: 0.1em;
+  }
+
+  .plan-box.buy .plan-bullet { background: var(--green-dim); color: var(--green); }
+  .plan-box.sell .plan-bullet { background: var(--red-dim); color: var(--red); }
+
+  .plan-name {
+    font-family: var(--cond);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .plan-detail {
+    font-size: 0.78rem;
+    color: var(--gray-light);
+    margin-top: 2px;
+  }
+
+  /* SETUP CARDS */
+  .setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 2rem;
+  }
+
+  .setup-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .setup-card:hover { border-color: var(--border-bright); }
+
+  .setup-number {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    font-family: var(--display);
+    font-size: 4rem;
+    color: rgba(245,166,35,0.06);
+    line-height: 1;
+  }
+
+  .setup-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--amber-dim);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .setup-title {
+    font-family: var(--cond);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+  }
+
+  .setup-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  .setup-row:last-child { border-bottom: none; }
+
+  .setup-row span:first-child {
+    color: var(--gray-light);
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
+  .setup-row span:last-child { color: var(--white); }
+
+  .rr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 1rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--amber);
+    background: rgba(245,166,35,0.1);
+    padding: 6px 12px;
+    border-radius: 2px;
+  }
+
+  /* CATALYSTS */
+  .catalyst-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 12px;
+    margin-top: 2rem;
+  }
+
+  .catalyst-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .cat-num {
+    font-family: var(--display);
+    font-size: 2.5rem;
+    color: var(--amber-dim);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .cat-title {
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .cat-desc {
+    font-size: 0.8rem;
+    color: var(--gray-light);
+    line-height: 1.5;
+  }
+
+  /* WARNING BOX */
+  .warning-box {
+    background: rgba(245,166,35,0.05);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-left: 4px solid var(--amber);
+    padding: 1.6rem 2rem;
+    margin-top: 2rem;
+  }
+
+  .warning-box h4 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .warning-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .warning-box li {
+    font-size: 0.88rem;
+    color: #b0aea6;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .warning-box li::before {
+    content: '⚠';
+    position: absolute;
+    left: 0;
+    color: var(--amber-dim);
+    font-size: 0.75rem;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 4rem 6vw;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: var(--display);
+    font-size: 3rem;
+    letter-spacing: 0.05em;
+    color: var(--amber);
+    line-height: 1;
+  }
+
+  .footer-disclaimer {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--gray);
+    line-height: 1.6;
+    max-width: 700px;
+    letter-spacing: 0.02em;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--amber-dim); }
+
+  /* NAV */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(8,10,13,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 6vw;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gray-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--amber); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+  }
+
+  /* FADE-IN ANIMATION FOR SECTIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content { animation: fadeUp 0.8s ease forwards; }
+
+  /* BIG STAT */
+  .big-stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  .big-stat {
+    background: var(--bg2);
+    padding: 1.6rem;
+    text-align: center;
+  }
+
+  .big-stat-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--amber-dim);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .big-stat-value {
+    font-family: var(--display);
+    font-size: 2.8rem;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .big-stat-value.red { color: var(--red); }
+  .big-stat-value.green { color: var(--green); }
+  .big-stat-value.amber { color: var(--amber); }
+  .big-stat-value.white { color: var(--white); }
+
+  .big-stat-sub {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--gray-light);
+    margin-top: 6px;
+  }
+
+  /* TRAP SECTION */
+  .trap-box {
+    background: linear-gradient(135deg, rgba(232,64,64,0.06), rgba(245,166,35,0.04));
+    border: 1px solid rgba(232,64,64,0.2);
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  .trap-title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--red);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .trap-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 600px) { .trap-row { grid-template-columns: 1fr; } }
+
+  .trap-item h4 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .trap-item p {
+    font-size: 0.88rem;
+    color: #b0aea6;
+    line-height: 1.6;
+  }
+
+  /* EPIGRAPH QUOTE */
+  .epigraph {
+    border-left: 3px solid var(--amber);
+    padding: 1rem 2rem;
+    margin: 2rem 0;
+    font-family: var(--cond);
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #c0bdb5;
+    font-style: italic;
+    letter-spacing: 0.02em;
+  }
+
+  .epigraph cite {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--amber-dim);
+    font-style: normal;
+    letter-spacing: 0.15em;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  /* TOP SPACER FOR FIXED NAV */
+  .page-content { margin-top: 52px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">WAR ROOM</div>
+  <ul class="nav-links">
+    <li><a href="#diagnostico">Diagnóstico</a></li>
+    <li><a href="#datos">Datos</a></li>
+    <li><a href="#mercado">Semáforo</a></li>
+    <li><a href="#operativa">Operativa</a></li>
+    <li><a href="#catalysts">Próximos 72h</a></li>
+  </ul>
+</nav>
+
+<div class="page-content">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-red"></div>
+  <div class="hero-content">
+    <div class="live-badge"><span class="live-dot"></span> ANÁLISIS EN VIVO · 8 DE MARZO 2026</div>
+    <div class="hero-eyebrow">Macro Intelligence Report · Operation Epic Fury</div>
+    <h1 class="hero-title">WAR<br><span>ROOM</span></h1>
+    <div class="hero-subtitle">Análisis Macro Integral · 20:15 ART</div>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>Fecha datos</strong>6 Marzo 2026</div>
+      <div class="hero-meta-item"><strong>Noticias al</strong>8 Marzo 2026</div>
+      <div class="hero-meta-item"><strong>Estrecho de Hormuz</strong>Cerrado — Día 5</div>
+      <div class="hero-meta-item"><strong>Conflicto activo</strong>US + Israel vs. Irán</div>
+      <div class="hero-meta-item"><strong>Fuentes</strong>TradingView · Investing · OSINT</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNOSTIC BANNER -->
+<div class="diagnostic-banner" id="diagnostico">
+  <h2>⚡ SHOCK STAGFLACIONARIO DE GUERRA</h2>
+  <p>Estás mirando el <strong>cocktail más peligroso de los últimos 50 años</strong> para los mercados: una economía que ya daba señales de deterioro laboral recibe un shock de oferta de petróleo de guerra en simultáneo con presiones inflacionarias explosivas. <strong>Esto no es ruido. Esto es señal.</strong></p>
+</div>
+
+<!-- BIG STATS -->
+<section class="section" id="datos">
+  <div class="section-label">Datos clave del 6 de marzo</div>
+  <h2 class="section-title">EL NÚMERO QUE LO DICE TODO</h2>
+
+  <div class="big-stat-row">
+    <div class="big-stat">
+      <div class="big-stat-label">NFP Febrero</div>
+      <div class="big-stat-value red">-92K</div>
+      <div class="big-stat-sub">Consenso esperaba +58K · Diferencia: 150K</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-label">ISM Mfg Prices Feb</div>
+      <div class="big-stat-value red">70.5</div>
+      <div class="big-stat-sub">Consenso 60.6 · Inflación de costos explosiva</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-label">WTI Crude (CL1!)</div>
+      <div class="big-stat-value amber">$90.90</div>
+      <div class="big-stat-sub">+12.21% en un solo día</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-label">Oro (XAUUSD)</div>
+      <div class="big-stat-value amber">$5,171</div>
+      <div class="big-stat-sub">+1.77% · Máximos históricos</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-label">VIX</div>
+      <div class="big-stat-value red">29.48</div>
+      <div class="big-stat-sub">+24.07% · Miedo elevado</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-label">GDPNow Q1</div>
+      <div class="big-stat-value red">2.1%</div>
+      <div class="big-stat-sub">Cayó de 3.0% en un solo día</div>
+    </div>
+  </div>
+
+  <!-- SIGNAL TABLE -->
+  <div style="overflow-x:auto;">
+    <table class="signal-table">
+      <thead>
+        <tr>
+          <th>Indicador</th>
+          <th>Valor</th>
+          <th>Cambio</th>
+          <th>Señal</th>
+          <th>Interpretación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ticker">NFP Feb</td>
+          <td class="val">-92K</td>
+          <td class="chg-neg">vs +58K est.</td>
+          <td><span class="signal-dot red">● ROJO</span></td>
+          <td class="interp">Contracción laboral real, no solo efecto huelga</td>
+        </tr>
+        <tr>
+          <td class="ticker">ISM Mfg Prices</td>
+          <td class="val">70.5</td>
+          <td class="chg-neg">vs 60.6 est.</td>
+          <td><span class="signal-dot red">● ROJO</span></td>
+          <td class="interp">Inflación de costos, alarma máxima</td>
+        </tr>
+        <tr>
+          <td class="ticker">VIX</td>
+          <td class="val">29.48</td>
+          <td class="chg-neg">+24.07%</td>
+          <td><span class="signal-dot yellow">● ALERTA</span></td>
+          <td class="interp">Miedo elevado, aún no pánico extremo</td>
+        </tr>
+        <tr>
+          <td class="ticker">MOVE</td>
+          <td class="val">81.26</td>
+          <td class="chg-neg">+9.03%</td>
+          <td><span class="signal-dot yellow">● ALERTA</span></td>
+          <td class="interp">Volatilidad en bonos escalando</td>
+        </tr>
+        <tr>
+          <td class="ticker">WTI (CL1!)</td>
+          <td class="val">$90.90</td>
+          <td class="chg-pos">+12.21%</td>
+          <td><span class="signal-dot green">● VERDE</span></td>
+          <td class="interp">Prima Hormuz, dirección $100+</td>
+        </tr>
+        <tr>
+          <td class="ticker">Brent (BRN1!)</td>
+          <td class="val">$92.69</td>
+          <td class="chg-pos">+8.52%</td>
+          <td><span class="signal-dot green">● VERDE</span></td>
+          <td class="interp">Confirmado al cierre $92.69–$93.32</td>
+        </tr>
+        <tr>
+          <td class="ticker">XAUUSD</td>
+          <td class="val">$5,171</td>
+          <td class="chg-pos">+1.77%</td>
+          <td><span class="signal-dot green">● VERDE</span></td>
+          <td class="interp">Safe haven + DXY débil</td>
+        </tr>
+        <tr>
+          <td class="ticker">DXY</td>
+          <td class="val">98.855</td>
+          <td class="chg-neg">-0.21%</td>
+          <td><span class="signal-dot red">● ROJO</span></td>
+          <td class="interp">Dólar cae en crisis → disfunción estructural bearish</td>
+        </tr>
+        <tr>
+          <td class="ticker">US02Y</td>
+          <td class="val">3.556%</td>
+          <td class="chg-neg">-75bps</td>
+          <td><span class="signal-dot yellow">● ALERTA</span></td>
+          <td class="interp">Flight to safety en bonos cortos</td>
+        </tr>
+        <tr>
+          <td class="ticker">Curva 2s30s</td>
+          <td class="val">+120bps</td>
+          <td class="chg-neg">Steepening</td>
+          <td><span class="signal-dot red">● ROJO</span></td>
+          <td class="interp">Pricing de stagflación en la curva</td>
+        </tr>
+        <tr>
+          <td class="ticker">HYG</td>
+          <td class="val">79.69</td>
+          <td class="chg-neg">-0.49%</td>
+          <td><span class="signal-dot red">● ROJO</span></td>
+          <td class="interp">Crédito high yield cediendo</td>
+        </tr>
+        <tr>
+          <td class="ticker">GDPNow Q1</td>
+          <td class="val">2.1%</td>
+          <td class="chg-neg">↓ de 3.0%</td>
+          <td><span class="signal-dot red">● ROJO</span></td>
+          <td class="interp">Revisión masiva a la baja intradiaria</td>
+        </tr>
+        <tr>
+          <td class="ticker">ES1!</td>
+          <td class="val">6,743.75</td>
+          <td class="chg-neg">-1.34%</td>
+          <td><span class="signal-dot red">● ROJO</span></td>
+          <td class="interp">No ha descontado oil $100+ ni Fed paralizada</td>
+        </tr>
+        <tr>
+          <td class="ticker">BTCUSDT</td>
+          <td class="val">$67,404</td>
+          <td class="chg-pos">+0.21%</td>
+          <td><span class="signal-dot yellow">● NEUTRAL</span></td>
+          <td class="interp">Mercado no sabe qué hacer con él</td>
+        </tr>
+        <tr>
+          <td class="ticker">Consumer Credit</td>
+          <td class="val">$8.05B</td>
+          <td class="chg-neg">vs $12.4B est.</td>
+          <td><span class="signal-dot red">● ROJO</span></td>
+          <td class="interp">Consumidor se retrae fuertemente</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FED TRAP -->
+<section class="section">
+  <div class="section-label">La trampa perfecta</div>
+  <h2 class="section-title">LA FED ESTÁ ATRAPADA</h2>
+  <div class="trap-box">
+    <div class="trap-title">Dilema sin salida · EFFR 3.64% inamovible</div>
+    <p style="font-size:0.95rem;color:#b0aea6;line-height:1.7;">La Fed va a observar y rezar. Ese es su único movimiento posible ahora mismo.</p>
+    <div class="trap-row">
+      <div class="trap-item">
+        <h4>❌ No puede bajar tasas</h4>
+        <p>Inflación de costos explotando: ISM Prices 70.5, wage growth 3.8% YoY, Unit Labor Costs Q4 en 2.8%. Bajar tasas con estos números sería combustible al fuego inflacionario.</p>
+      </div>
+      <div class="trap-item">
+        <h4>❌ No puede subir tasas</h4>
+        <p>Labor market en deterioro activo, equities bajo presión, crédito tighening, consumer credit colapsando. Subir tasas hundiría la economía real.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="epigraph">
+    "Goldman Sachs estima +$15/barril adicional si el Estrecho permanece cerrado un mes completo. El Estrecho de Hormuz amenaza el 20% del petróleo y LNG mundiales."
+    <cite>— Análisis OSINT verificado · 8 Marzo 2026</cite>
+  </div>
+</section>
+
+<!-- OPERATION EPIC FURY TIMELINE -->
+<section class="section">
+  <div class="section-label">Contexto bélico · Operation Epic Fury</div>
+  <h2 class="section-title">LÍNEA DE TIEMPO: 8 DE MARZO</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">03:16Z</div>
+      <div class="tl-text">La <strong>IAF confirma</strong> que destruyó la flota F-14 Tomcat de Irán en Isfahan Airport.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">07:57Z</div>
+      <div class="tl-text"><strong>UAE atacó una planta de desalinización iraní</strong> — primera vez en la historia que UAE ataca a Irán directamente.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">09:12Z</div>
+      <div class="tl-text"><strong>UAE se suma oficialmente al conflicto.</strong> Fuerzas Aéreas emiratíes derriban drones Shahed-136 sobre el Golfo Pérsico con AH-64E Apaches.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">11:52Z</div>
+      <div class="tl-text"><strong>USAF F-16C</strong> del 480th Fighter Squadron salen de Jordania en misión Wild Weasel sobre Irán. B-1B Lancer operando desde Gran Bretaña.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">12:35Z</div>
+      <div class="tl-text">La IAF inicia una ola "extensa" de ataques contra <strong>30 tanques de almacenamiento de petróleo en Teherán</strong> y otras áreas de Irán.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">13:51Z</div>
+      <div class="tl-text"><strong>Misil balístico iraní en Arabia Saudita:</strong> 2 muertos, 12 heridos. Saudi Air Defense responde activamente.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">14:02Z</div>
+      <div class="tl-text">IDF anuncia la <strong>eliminación de Abu al-Qassem Baba'iyan</strong>, Jefe del Estado Mayor del Comando de Emergencia de las FFAA del Líder Supremo de Irán.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">16:24Z</div>
+      <div class="tl-text">Senador Graham: <strong>"Iran va a perder. Vamos a ganar. Esperen los próximos dos semanas."</strong> Primer guidance político explícito sobre cambio de régimen.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">16:34Z</div>
+      <div class="tl-text">Qalibaf advierte: <strong>"Si atacan nuestra infraestructura, atacaremos la suya sin demora."</strong></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">16:37Z</div>
+      <div class="tl-text"><strong>7 soldados estadounidenses muertos</strong> confirmados desde el inicio de la Operación Epic Fury el 28 de febrero.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEMAFORO -->
+<section class="section" id="mercado">
+  <div class="section-label">Semáforo de mercado</div>
+  <h2 class="section-title">QUÉ COMPRAR · QUÉ EVITAR</h2>
+
+  <div style="margin-bottom:1.5rem;">
+    <span style="font-family:var(--mono);font-size:0.7rem;letter-spacing:0.15em;color:var(--gray-light);text-transform:uppercase;">Sectores específicos</span>
+  </div>
+
+  <div class="semaforo-grid">
+    <div class="sem-card sem-green">
+      <div class="sem-icon">🟢</div>
+      <div>
+        <div class="sem-name">Energía (Oil & Gas)</div>
+        <div class="sem-reason">Hormuz cerrado, WTI $90 → $120+ en escenario adverso. Mayor upside asimétrico del mercado ahora mismo.</div>
+      </div>
+    </div>
+    <div class="sem-card sem-green">
+      <div class="sem-icon">🟢</div>
+      <div>
+        <div class="sem-name">Defensa / Aeroespacial</div>
+        <div class="sem-reason">$151M en ventas de armas aprobadas, conflicto multi-actor en escalada activa. ITA, LMT, RTX.</div>
+      </div>
+    </div>
+    <div class="sem-card sem-green">
+      <div class="sem-icon">🟢</div>
+      <div>
+        <div class="sem-name">Metales Preciosos</div>
+        <div class="sem-reason">Oro en $5,171 verificado. DXY débil + flight to safety + incertidumbre geopolítica máxima.</div>
+      </div>
+    </div>
+    <div class="sem-card sem-green">
+      <div class="sem-icon">🟢</div>
+      <div>
+        <div class="sem-name">Tankers / Shipping</div>
+        <div class="sem-reason">Disruption Hormuz = rutas alternativas más largas = tarifas en explosión. FRO, DHT, EURN.</div>
+      </div>
+    </div>
+    <div class="sem-card sem-yellow">
+      <div class="sem-icon">🟡</div>
+      <div>
+        <div class="sem-name">Materias Primas Agrícolas</div>
+        <div class="sem-reason">CFTC Corn +900% en posiciones netas especulativas. Soybeans en máximos. Seguimiento activo.</div>
+      </div>
+    </div>
+    <div class="sem-card sem-yellow">
+      <div class="sem-icon">🟡</div>
+      <div>
+        <div class="sem-name">Gas Natural</div>
+        <div class="sem-reason">NGAS +5.13%. Asimétrico al alza si LNG flows se cortan completamente. Objetivo Goldman TTF €74/MWh.</div>
+      </div>
+    </div>
+    <div class="sem-card sem-red">
+      <div class="sem-icon">🔴</div>
+      <div>
+        <div class="sem-name">Tecnología / Growth</div>
+        <div class="sem-reason">NQ -1.51%. CFTC Nasdaq en mínimo histórico. Tasas altas + risk-off = sin catalizador positivo.</div>
+      </div>
+    </div>
+    <div class="sem-card sem-red">
+      <div class="sem-icon">🔴</div>
+      <div>
+        <div class="sem-name">Consumo Discrecional</div>
+        <div class="sem-reason">Consumer credit colapsó a $8.05B vs $12.4B estimado. Consumidor se retrae con petróleo en $90+.</div>
+      </div>
+    </div>
+    <div class="sem-card sem-red">
+      <div class="sem-icon">🔴</div>
+      <div>
+        <div class="sem-name">Financiero / Bancos</div>
+        <div class="sem-reason">HYG cayendo, spreads ampliándose, NFCICREDIT +25.6%. Crédito en tightening activo.</div>
+      </div>
+    </div>
+    <div class="sem-card sem-red">
+      <div class="sem-icon">🔴</div>
+      <div>
+        <div class="sem-name">Aerolíneas / Transporte</div>
+        <div class="sem-reason">Petróleo a $90+ = costo operativo explosivo. Sector con mayor exposición negativa directa al conflicto.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRADE PLAN -->
+<section class="section" id="operativa">
+  <div class="section-label">Plan operativo moderado</div>
+  <h2 class="section-title">POSICIONES SUGERIDAS</h2>
+  <div class="plan-grid">
+    <div class="plan-box buy">
+      <h3>✅ TOMAR</h3>
+      <div class="plan-item">
+        <span class="plan-bullet">LARGO</span>
+        <div>
+          <div class="plan-name">Petróleo · USO / XLE / CL1!</div>
+          <div class="plan-detail">30% · Stop $82 WTI · Hormuz cerrado + Qatar warning $150</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-bullet">LARGO</span>
+        <div>
+          <div class="plan-name">Oro · GLD / IAU / XAUUSD</div>
+          <div class="plan-detail">30% · Stop $4,950 · DXY débil + flight to safety</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-bullet">LARGO</span>
+        <div>
+          <div class="plan-name">Defensa · ITA / LMT / RTX</div>
+          <div class="plan-detail">10% · Stop -8% desde entrada · Conflicto multi-actor</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-bullet">LARGO</span>
+        <div>
+          <div class="plan-name">Tankers · FRO / DHT / EURN</div>
+          <div class="plan-detail">15% · Stop -15% entrada · Hormuz = tarifas récord</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-bullet">CASH</span>
+        <div>
+          <div class="plan-name">T-Bills · SGOV / 3-Month Bills</div>
+          <div class="plan-detail">15% · Yield 3.64% risk-free · Esperar claridad</div>
+        </div>
+      </div>
+    </div>
+    <div class="plan-box sell">
+      <h3>❌ EVITAR</h3>
+      <div class="plan-item">
+        <span class="plan-bullet">CORTO</span>
+        <div>
+          <div class="plan-name">Renta Variable US · SH / short ES</div>
+          <div class="plan-detail">15% · Stop ES &gt; 6,900 · NFP -92K + stagflación</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-bullet">CORTO</span>
+        <div>
+          <div class="plan-name">DXY / Largo EUR · FXE / EURUSD</div>
+          <div class="plan-detail">10% · Stop DXY &gt; 101 · Disfunción estructural bearish</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-bullet">EVITAR</span>
+        <div>
+          <div class="plan-name">Tech Growth · NQ / Semis</div>
+          <div class="plan-detail">Sin catalizador positivo. Tasas altas + risk-off total.</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-bullet">EVITAR</span>
+        <div>
+          <div class="plan-name">High Yield Corporativo · HYG</div>
+          <div class="plan-detail">Spreads abriendo, economía deteriorando activamente.</div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <span class="plan-bullet">EVITAR</span>
+        <div>
+          <div class="plan-name">Emergentes importadores de energía</div>
+          <div class="plan-detail">Shock importado de petróleo + dólar impredecible.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <h4>⚠ Stop global del portfolio</h4>
+    <ul>
+      <li>Si el Estrecho de Hormuz reabre formalmente: reducir posición en oil 50% inmediatamente y reevaluar oro.</li>
+      <li>Si hay señales de cese al fuego: oil puede caer $15–20 instantáneamente. Los calls de petróleo caducan sin valor.</li>
+      <li>El riesgo catastrófico es un cese al fuego súbito de fin de semana — siempre tener stop claro antes de entrar.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SETUPS AGRESIVOS -->
+<section class="section">
+  <div class="section-label">Perfil ultra arriesgado — solo para especuladores</div>
+  <h2 class="section-title">5 SETUPS DE ALTA CONVICCIÓN</h2>
+
+  <div class="setup-grid">
+    <div class="setup-card">
+      <div class="setup-number">01</div>
+      <div class="setup-label">Trade del siglo</div>
+      <div class="setup-title">Calls WTI $95–100</div>
+      <div class="setup-row"><span>Instrumento</span><span>Calls WTI abril/mayo</span></div>
+      <div class="setup-row"><span>Entrada</span><span>Apertura lunes</span></div>
+      <div class="setup-row"><span>Target</span><span>$110–120 en 2–4 sem.</span></div>
+      <div class="setup-row"><span>Stop</span><span>Cese al fuego / reapertura Hormuz</span></div>
+      <div class="rr-badge">📊 R:R = 1:4 si Hormuz cerrado 30 días</div>
+    </div>
+    <div class="setup-card">
+      <div class="setup-number">02</div>
+      <div class="setup-label">Safe haven máximo</div>
+      <div class="setup-title">Oro a $5,500</div>
+      <div class="setup-row"><span>Instrumento</span><span>GC1! / XAUUSD x5–10</span></div>
+      <div class="setup-row"><span>Entrada</span><span>$5,050–5,100 (soporte)</span></div>
+      <div class="setup-row"><span>Target</span><span>$5,400–5,500 en 3 sem.</span></div>
+      <div class="setup-row"><span>Stop</span><span>Cierre por debajo $4,990</span></div>
+      <div class="rr-badge">📊 R:R = 1:3</div>
+    </div>
+    <div class="setup-card">
+      <div class="setup-number">03</div>
+      <div class="setup-label">Short agresivo</div>
+      <div class="setup-title">S&P 6,300–6,400</div>
+      <div class="setup-row"><span>Instrumento</span><span>ES1! short / SPY puts 650</span></div>
+      <div class="setup-row"><span>Táctica</span><span>Usar rally apertura para shortear</span></div>
+      <div class="setup-row"><span>Target</span><span>ES1! → 6,300–6,400</span></div>
+      <div class="setup-row"><span>Stop</span><span>ES1! &gt; 6,850</span></div>
+      <div class="rr-badge">📊 R:R = 1:2.5</div>
+    </div>
+    <div class="setup-card">
+      <div class="setup-number">04</div>
+      <div class="setup-label">Trade olvidado</div>
+      <div class="setup-title">Tankers Hormuz Play</div>
+      <div class="setup-row"><span>Instrumento</span><span>FRO, DHT, EURN</span></div>
+      <div class="setup-row"><span>Tesis</span><span>Rutas alternativas = tarifas +</span></div>
+      <div class="setup-row"><span>Posición máx.</span><span>15% del capital especulativo</span></div>
+      <div class="setup-row"><span>Stop</span><span>-15% desde entrada</span></div>
+      <div class="rr-badge">📊 Asimétrico al alza directo</div>
+    </div>
+    <div class="setup-card">
+      <div class="setup-number">05</div>
+      <div class="setup-label">LNG disruptivo</div>
+      <div class="setup-title">Nat Gas $4.00–4.50</div>
+      <div class="setup-row"><span>Instrumento</span><span>NGAS futuros / UNG</span></div>
+      <div class="setup-row"><span>Entrada</span><span>$3.15 actual</span></div>
+      <div class="setup-row"><span>Target</span><span>$4.00–4.50</span></div>
+      <div class="setup-row"><span>Stop</span><span>Por debajo de $2.90</span></div>
+      <div class="rr-badge">📊 Goldman: TTF → €74/MWh si LNG corta</div>
+    </div>
+  </div>
+
+  <div class="warning-box" style="margin-top:2rem;">
+    <h4>Ratio riesgo/recompensa agregado — Plan B</h4>
+    <ul>
+      <li>Si setups 1, 2, 3 funcionan simultáneamente (Hormuz cerrado 30 días + NFP confirma tendencia): retorno potencial <strong>5:1 a 8:1</strong> sobre capital arriesgado.</li>
+      <li>Riesgo catastrófico: cese al fuego súbito de fin de semana. Oil cae $15–20 instantáneamente. Calls de petróleo caducan sin valor.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CATALYSTS 72H -->
+<section class="section" id="catalysts">
+  <div class="section-label">Próximas 72 horas · hasta 11 de marzo</div>
+  <h2 class="section-title">5 CATALIZADORES A MONITOREAR</h2>
+  <div class="catalyst-list">
+    <div class="catalyst-item">
+      <div class="cat-num">01</div>
+      <div>
+        <div class="cat-title">Estrecho de Hormuz · ¿Reabre el lunes?</div>
+        <div class="cat-desc">Cada día adicional cerrado agrega $2–5/barril de prima y destruye el argumento de "disrupción temporal". Es el catalizador #1.</div>
+      </div>
+    </div>
+    <div class="catalyst-item">
+      <div class="cat-num">02</div>
+      <div>
+        <div class="cat-title">Kushner + Witkoff llegan a Israel</div>
+        <div class="cat-desc">Esta semana. ¿Señal de negociación o próxima fase de escalada? La visita puede mover el mercado en cualquier dirección.</div>
+      </div>
+    </div>
+    <div class="catalyst-item">
+      <div class="cat-num">03</div>
+      <div>
+        <div class="cat-title">Respuesta iraní a UAE</div>
+        <div class="cat-desc">Primera vez que UAE atacó Irán. La respuesta determina si Arabia Saudita y el Golfo entran formalmente al conflicto. Game changer total.</div>
+      </div>
+    </div>
+    <div class="catalyst-item">
+      <div class="cat-num">04</div>
+      <div>
+        <div class="cat-title">Apertura mercados asiáticos · Domingo noche</div>
+        <div class="cat-desc">Primer pricing del fin de semana con OSINT de escalada máxima: UAE vs. Irán, B-1B desde UK, eliminación del jefe militar del Líder Supremo.</div>
+      </div>
+    </div>
+    <div class="catalyst-item">
+      <div class="cat-num">05</div>
+      <div>
+        <div class="cat-title">Declaraciones FOMC esta semana</div>
+        <div class="cat-desc">Cualquier miembro Fed hablando puede mover el US02Y agresivamente. Con NFP en -92K y oil en $90, el mercado va a presionar por señales de pivot.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA GRID COMPLETO -->
+<section class="section">
+  <div class="section-label">Datos completos del dataset</div>
+  <h2 class="section-title">TODOS LOS TICKERS · 6 MARZO</h2>
+  <div class="ticker-grid">
+    <div class="ticker-card"><div class="tc-name">DXY</div><div class="tc-value">98.855</div><div class="tc-change neg">−0.21%</div><div class="tc-desc">Índice dólar</div></div>
+    <div class="ticker-card"><div class="tc-name">VIX</div><div class="tc-value">29.48</div><div class="tc-change neg">+24.07%</div><div class="tc-desc">Miedo de mercado</div></div>
+    <div class="ticker-card"><div class="tc-name">MOVE</div><div class="tc-value">81.26</div><div class="tc-change neg">+9.03%</div><div class="tc-desc">Vol. bonos</div></div>
+    <div class="ticker-card"><div class="tc-name">HYG</div><div class="tc-value">79.69</div><div class="tc-change neg">−0.49%</div><div class="tc-desc">High yield ETF</div></div>
+    <div class="ticker-card"><div class="tc-name">CPC Put/Call</div><div class="tc-value">0.96</div><div class="tc-change neg">+6.67%</div><div class="tc-desc">Ratio put/call</div></div>
+    <div class="ticker-card"><div class="tc-name">SAHM Rule</div><div class="tc-value">0.27</div><div class="tc-change pos">−10.00%</div><div class="tc-desc">Señal recesión</div></div>
+    <div class="ticker-card"><div class="tc-name">DFF / EFFR</div><div class="tc-value">3.64%</div><div class="tc-change neu">0.00%</div><div class="tc-desc">Fed funds rate</div></div>
+    <div class="ticker-card"><div class="tc-name">T5YIE</div><div class="tc-value">2.56%</div><div class="tc-change neg">+0.05%</div><div class="tc-desc">Inflación implícita 5Y</div></div>
+    <div class="ticker-card"><div class="tc-name">SOFR</div><div class="tc-value">3.66%</div><div class="tc-change neu">−0.01%</div><div class="tc-desc">Overnight rate</div></div>
+    <div class="ticker-card"><div class="tc-name">USO</div><div class="tc-value">108.77</div><div class="tc-change pos">+12.94%</div><div class="tc-desc">Oil ETF</div></div>
+    <div class="ticker-card"><div class="tc-name">CL1! WTI</div><div class="tc-value">$90.90</div><div class="tc-change pos">+12.21%</div><div class="tc-desc">Crudo WTI futuro</div></div>
+    <div class="ticker-card"><div class="tc-name">BRN1! Brent</div><div class="tc-value">$92.69</div><div class="tc-change pos">+8.52%</div><div class="tc-desc">Crudo Brent futuro</div></div>
+    <div class="ticker-card"><div class="tc-name">XAUUSD Oro</div><div class="tc-value">5,171</div><div class="tc-change pos">+1.77%</div><div class="tc-desc">Gold spot USD</div></div>
+    <div class="ticker-card"><div class="tc-name">M2SL</div><div class="tc-value">22.44T</div><div class="tc-change pos">+0.34%</div><div class="tc-desc">Masa monetaria M2</div></div>
+    <div class="ticker-card"><div class="tc-name">US02Y</div><div class="tc-value">3.556%</div><div class="tc-change neg">−0.75%</div><div class="tc-desc">Treasury 2 años</div></div>
+    <div class="ticker-card"><div class="tc-name">US10Y</div><div class="tc-value">4.138%</div><div class="tc-change neg">−0.05%</div><div class="tc-desc">Treasury 10 años</div></div>
+    <div class="ticker-card"><div class="tc-name">US30Y</div><div class="tc-value">4.758%</div><div class="tc-change pos">+0.08%</div><div class="tc-desc">Treasury 30 años</div></div>
+    <div class="ticker-card"><div class="tc-name">BTCUSDT</div><div class="tc-value">67,404</div><div class="tc-change pos">+0.21%</div><div class="tc-desc">Bitcoin/USDT</div></div>
+    <div class="ticker-card"><div class="tc-name">ES1! S&P</div><div class="tc-value">6,743</div><div class="tc-change neg">−1.34%</div><div class="tc-desc">S&P 500 futuro</div></div>
+    <div class="ticker-card"><div class="tc-name">NQ1! Nasdaq</div><div class="tc-value">24,670</div><div class="tc-change neg">−1.51%</div><div class="tc-desc">Nasdaq futuro</div></div>
+    <div class="ticker-card"><div class="tc-name">RTY1! Russell</div><div class="tc-value">2,526</div><div class="tc-change neg">−2.31%</div><div class="tc-desc">Small caps futuro</div></div>
+    <div class="ticker-card"><div class="tc-name">EURUSD</div><div class="tc-value">1.1617</div><div class="tc-change pos">+0.07%</div><div class="tc-desc">Euro / Dólar</div></div>
+    <div class="ticker-card"><div class="tc-name">USDJPY</div><div class="tc-value">157.82</div><div class="tc-change pos">+0.17%</div><div class="tc-desc">Dólar / Yen</div></div>
+    <div class="ticker-card"><div class="tc-name">NGAS</div><div class="tc-value">3.1486</div><div class="tc-change pos">+5.13%</div><div class="tc-desc">Gas natural</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">WAR ROOM</div>
+    <div style="font-family:var(--mono);font-size:0.7rem;color:var(--amber-dim);text-align:right;">
+      8 MARZO 2026 · 20:15 ART<br>
+      Datos: TradingView · Investing.com · OSINT FEED
+    </div>
+  </div>
+  <div class="footer-disclaimer">
+    DISCLAIMER: Este análisis es solo con fines informativos y educativos. No constituye asesoramiento financiero, recomendación de inversión, ni oferta de compra o venta de valores. Los mercados financieros conllevan riesgos significativos de pérdida de capital. Siempre consulte con un asesor financiero calificado antes de tomar decisiones de inversión. Los datos presentados corresponden al 6 de marzo de 2026 con noticias actualizadas al 8 de marzo de 2026.
+  </div>
+</footer>
+
+</div><!-- end page-content -->
+
+<script>
+  // Intersection Observer for section animations
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+  sections.forEach(s => observer.observe(s));
+
+  // Live clock
+  function updateTime() {
+    const badge = document.querySelector('.live-badge');
+    if (!badge) return;
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    const s = String(now.getSeconds()).padStart(2,'0');
+    const timeEl = badge.querySelector('.live-time');
+    if (timeEl) timeEl.textContent = `${h}:${m}:${s} ART`;
+  }
+
+  const badge = document.querySelector('.live-badge');
+  if (badge) {
+    const span = document.createElement('span');
+    span.className = 'live-time';
+    span.style.fontFamily = 'var(--mono)';
+    badge.appendChild(span);
+    updateTime();
+    setInterval(updateTime, 1000);
+  }
+</script>
+</body>
+</html>
